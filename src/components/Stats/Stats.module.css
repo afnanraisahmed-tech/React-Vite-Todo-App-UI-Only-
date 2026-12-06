@@ -1,0 +1,142 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  min-width: 0;
+  min-height: 82px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.open .icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.today .icon {
+  color: var(--medium);
+  background: var(--medium-soft);
+}
+
+.done .icon {
+  color: var(--low);
+  background: var(--low-soft);
+}
+
+.statCopy {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.valueRow {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.valueRow strong {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  line-height: 1;
+}
+
+.valueRow > span {
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow {
+  margin-left: auto;
+  align-self: flex-start;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    min-height: 72px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .valueRow > span,
+  .arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .icon {
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+  }
+
+  .valueRow {
+    margin-top: 2px;
+  }
+}

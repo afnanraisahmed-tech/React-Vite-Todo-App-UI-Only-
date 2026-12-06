@@ -1,0 +1,208 @@
+.card {
+  min-height: 90px;
+  padding: 16px 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition: background-color 140ms ease;
+}
+
+.card:hover {
+  background: var(--surface-muted);
+}
+
+.card:last-child {
+  border-bottom: 0;
+}
+
+.check {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--surface);
+  background: transparent;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.check:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.checked,
+.checked:hover {
+  border-color: var(--low);
+  background: var(--low);
+}
+
+.content {
+  min-width: 0;
+  flex: 1;
+}
+
+.titleRow {
+  min-height: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titleRow h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.content > p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.priority {
+  padding: 3px 6px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.priorityDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.high {
+  color: var(--high);
+  background: var(--high-soft);
+}
+
+.medium {
+  color: var(--medium);
+  background: var(--medium-soft);
+}
+
+.low {
+  color: var(--low);
+  background: var(--low-soft);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.due {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.due svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tag {
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  background: var(--surface);
+  font-size: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.card:hover .actions,
+.actions:focus-within {
+  opacity: 1;
+}
+
+.actions button {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-faint);
+  background: transparent;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.actions button:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.actions button:last-child:hover {
+  color: var(--high);
+  background: var(--high-soft);
+}
+
+.actions svg {
+  width: 100%;
+  height: 100%;
+}
+
+.completed .titleRow h3 {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--border-strong);
+}
+
+.completed .content > p {
+  color: var(--text-faint);
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 14px 12px;
+    gap: 9px;
+  }
+
+  .actions {
+    opacity: 1;
+  }
+
+  .actions button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .titleRow {
+    flex-wrap: wrap;
+    gap: 4px 7px;
+  }
+}
